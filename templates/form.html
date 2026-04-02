@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #F5F0E6;
+            color: #182B49;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #182B49;
+            color: #FFFFFF;
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2.5rem 1rem;
+        }
+
+        .form-card {
+            background: #FFFFFF;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 560px;
+        }
+
+        .form-card h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #182B49;
+        }
+
+        .form-card p.subtitle {
+            color: #747678;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .success-message {
+            background-color: #e8f5e9;
+            border: 1px solid #6E963B;
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            color: #2e7d32;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #182B49;
+            margin-bottom: 0.4rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 0.7rem 0.85rem;
+            border: 1.5px solid #747678;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #182B49;
+            background: #FFFFFF;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00629B;
+            box-shadow: 0 0 0 3px rgba(0, 98, 155, 0.15);
+        }
+
+        input::placeholder {
+            color: #B6B1A9;
+        }
+
+        .error-text {
+            color: #d32f2f;
+            font-size: 0.82rem;
+            margin-top: 0.3rem;
+        }
+
+        input.input-error {
+            border-color: #d32f2f;
+        }
+
+        .name-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .name-row .form-group {
+            flex: 1;
+        }
+
+        button[type="submit"] {
+            display: block;
+            width: 100%;
+            padding: 0.85rem;
+            margin-top: 0.5rem;
+            background-color: #FFCD00;
+            color: #182B49;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            transition: background-color 0.2s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #C69214;
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(1px);
+        }
+
+        footer {
+            background-color: #182B49;
+            color: #B6B1A9;
+            text-align: center;
+            padding: 1.25rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 500px) {
+            .name-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Contact Us</h1>
+    </header>
+
+    <main>
+        <div class="form-card">
+            <h2>Get in Touch</h2>
+            <p class="subtitle">Fill out the form below and we'll get back to you soon.</p>
+
+            {% if success %}
+            <div class="success-message">
+                Thank you! Your message has been submitted successfully.
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/" novalidate>
+                <div class="name-row">
+                    <div class="form-group">
+                        <label for="first_name">First Name</label>
+                        <input type="text" id="first_name" name="first_name"
+                               placeholder="Jane"
+                               required maxlength="100"
+                               class="{{ 'input-error' if errors.get('first_name') }}"
+                               value="{{ fields.get('first_name', '') }}">
+                        {% if errors.get('first_name') %}
+                        <div class="error-text">{{ errors['first_name'] }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name">Last Name</label>
+                        <input type="text" id="last_name" name="last_name"
+                               placeholder="Doe"
+                               required maxlength="100"
+                               class="{{ 'input-error' if errors.get('last_name') }}"
+                               value="{{ fields.get('last_name', '') }}">
+                        {% if errors.get('last_name') %}
+                        <div class="error-text">{{ errors['last_name'] }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="jane.doe@example.com"
+                           required
+                           class="{{ 'input-error' if errors.get('email') }}"
+                           value="{{ fields.get('email', '') }}">
+                    {% if errors.get('email') %}
+                    <div class="error-text">{{ errors['email'] }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="(555) 123-4567"
+                           required pattern="[\d\s\-\(\)\+]{10,20}"
+                           class="{{ 'input-error' if errors.get('phone') }}"
+                           value="{{ fields.get('phone', '') }}">
+                    {% if errors.get('phone') %}
+                    <div class="error-text">{{ errors['phone'] }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Contact Form. All rights reserved.
+    </footer>
+</body>
+</html>
